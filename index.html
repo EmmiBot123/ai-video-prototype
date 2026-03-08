@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AI Learning Reel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&family=Noto+Sans+Devanagari:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="side-panel left-panel">
+        <div class="side-facts-container" id="left-facts-container"></div>
+    </div>
+
+    <div id="phone-frame">
+        <!-- Home Screen -->
+        <div id="home-screen" class="screen active">
+            <div class="header">
+                <div class="top-nav">
+                    <button id="settings-btn" class="icon-btn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path
+                                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z">
+                            </path>
+                        </svg>
+                    </button>
+                </div>
+                <h1>AI Learning<br><span class="gradient-text">Reels</span></h1>
+                <p>Generate bite-sized video lessons on any topic instantly.</p>
+            </div>
+
+            <div class="input-container">
+                <input type="text" id="topic-input" placeholder="What do you want to learn? (e.g. Black Holes)"
+                    autocomplete="off">
+                <button id="generate-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m5 12 7-7 7 7" />
+                        <path d="M12 19V5" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="suggested-topics">
+                <span class="badge"
+                    onclick="document.getElementById('topic-input').value='Photosynthesis'">Photosynthesis</span>
+                <span class="badge" onclick="document.getElementById('topic-input').value='Quantum Physics'">Quantum
+                    Physics</span>
+                <span class="badge" onclick="document.getElementById('topic-input').value='Roman Empire'">Roman
+                    Empire</span>
+            </div>
+        </div>
+
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="screen">
+            <div class="spinner"></div>
+            <h2 id="loading-text">Synthesizing lesson...</h2>
+            <p class="sub-text">Using AI to generate the script and search for visuals.</p>
+        </div>
+
+        <!-- Player Screen -->
+        <div id="player-screen" class="screen">
+            <div id="video-layer">
+                <img id="background-img" src="" alt="Lesson Background">
+                <div class="overlay-gradient"></div>
+                <div id="particles-container" class="theme-particles"></div>
+            </div>
+
+            <div class="ui-layer">
+                <div id="progress-container">
+                    <!-- Progress segments will be injected here by JS -->
+                </div>
+
+                <button id="close-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+
+                <div class="caption-container">
+                    <p id="caption-text"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div id="quiz-screen" class="screen">
+        <div class="header">
+            <h2>Knowledge <span class="gradient-text">Check</span> 🧠</h2>
+            <p>Let's see what you learned!</p>
+        </div>
+
+        <div class="quiz-container">
+            <div id="quiz-score-container" style="display: none; text-align: center; margin-bottom: 20px;">
+                <h3 id="quiz-score-text">You scored X out of Y!</h3>
+            </div>
+            <h3 id="quiz-question">Question text goes here?</h3>
+            <div id="quiz-options" class="options-grid">
+                <!-- Options injected by JS -->
+            </div>
+        </div>
+
+        <div class="quiz-footer">
+            <button id="next-quiz-btn" style="display: none; margin-right: 10px;">Next Question</button>
+            <button id="finish-quiz-btn" style="display: none;">Back to Home</button>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Settings</h3>
+                <button id="close-settings" class="icon-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="setting-item">
+                <label for="voice-select">Voice Narration</label>
+                <select id="voice-select" class="custom-select">
+                    <option value="">Default System Voice</option>
+                </select>
+            </div>
+
+            <div class="setting-item">
+                <label for="language-select">AI Language</label>
+                <div class="custom-select-wrapper">
+                    <select id="language-select" class="custom-select">
+                        <option value="English">English</option>
+                        <option value="Spanish">Spanish</option>
+                        <option value="Hindi">Hindi</option>
+                        <option value="French">French</option>
+                        <option value="German">German</option>
+                    </select>
+                </div>
+                <p class="setting-hint">AI will generate content and speak in this language.</p>
+            </div>
+
+            <div class="setting-item">
+                <label for="speed-btns">Playback Speed</label>
+                <div class="speed-grid">
+                    <button class="speed-btn" data-speed="0.5">0.5x</button>
+                    <button class="speed-btn active" data-speed="1.0">1.0x</button>
+                    <button class="speed-btn" data-speed="1.5">1.5x</button>
+                    <button class="speed-btn" data-speed="2.0">2.0x</button>
+                </div>
+            </div>
+
+            <div class="setting-item flex-between">
+                <label>Ambient Lo-fi Music</label>
+                <label class="switch">
+                    <input type="checkbox" id="music-toggle" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-item">
+                <label for="api-key-input">Gemini API Key</label>
+                <input type="password" id="api-key-input" class="custom-input" placeholder="Enter your API Key">
+                <p class="setting-hint">Get one for free at <a href="https://aistudio.google.com/" target="_blank">AI
+                        Studio</a></p>
+            </div>
+        </div>
+    </div>
+    <!-- Summary Modal -->
+    <div id="summary-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📝 Lesson Recap</h3>
+                <button id="close-summary" class="icon-btn">&times;</button>
+            </div>
+            <div id="summary-content" class="summary-body">
+                <!-- Summary text will be injected here -->
+            </div>
+
+            <div class="learning-path">
+                <h4>🚀 Next Steps:</h4>
+                <div id="related-topics" class="related-grid">
+                    <!-- Dynamic buttons will be added here -->
+                </div>
+            </div>
+
+            <button id="summary-done-btn" class="primary-btn">Finish Lesson</button>
+        </div>
+    </div>
+
+    </div> <!-- Close phone-frame -->
+
+    <div class="side-panel right-panel">
+        <div class="side-facts-container" id="right-facts-container"></div>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
